@@ -72,13 +72,16 @@ class ProjectRecord:
     screenshot_path: Path | None
     size_bytes: int
 
+
 class RepoScanner:
     def scan_root(self, root: Path) -> List[ProjectRecord]:
         """Walk directory tree (respecting exclude patterns) and return project records."""
+
     def scan_repo(self, repo_path: Path) -> ProjectRecord:
         """Single-repo extraction. Deterministic and resumable."""
+
     def detect_stack(self, repo_path: Path) -> list[str]: ...
-    def language_distribution(self, repo_path: Path) -> dict[str,float]: ...
+    def language_distribution(self, repo_path: Path) -> dict[str, float]: ...
     def commit_metrics(self, repo_path: Path) -> tuple[int, list[str], datetime, datetime]: ...
     def read_readme(self, repo_path: Path) -> str | None: ...
 ```

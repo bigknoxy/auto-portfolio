@@ -129,26 +129,42 @@ def pytest_configure(config):
     sample = FIXTURES_DIR / "sample_repo"
     if not (sample / ".git").exists():
         subprocess.run(["git", "init"], cwd=sample, check=True, capture_output=True)
-        subprocess.run(["git", "config", "user.email", "test@test.com"], cwd=sample, capture_output=True)
+        subprocess.run(
+            ["git", "config", "user.email", "test@test.com"], cwd=sample, capture_output=True
+        )
         subprocess.run(["git", "config", "user.name", "Test User"], cwd=sample, capture_output=True)
-        (sample / "package.json").write_text('{"name":"sample-app","version":"1.0.0","dependencies":{"react":"^18.0.0","typescript":"^5.0.0"}}')
+        (sample / "package.json").write_text(
+            '{"name":"sample-app","version":"1.0.0","dependencies":{"react":"^18.0.0","typescript":"^5.0.0"}}'
+        )
         (sample / "README.md").write_text("# Sample App\n\nA sample web application for testing.\n")
         (sample / "index.html").write_text("<html><body>Hello</body></html>")
         subprocess.run(["git", "add", "."], cwd=sample, capture_output=True)
-        subprocess.run(["git", "commit", "-m", "feat: initial app setup"], cwd=sample, capture_output=True)
+        subprocess.run(
+            ["git", "commit", "-m", "feat: initial app setup"], cwd=sample, capture_output=True
+        )
         (sample / "index.html").write_text("<html><body>Hello World</body></html>")
         subprocess.run(["git", "add", "."], cwd=sample, capture_output=True)
-        subprocess.run(["git", "commit", "-m", "fix: update greeting"], cwd=sample, capture_output=True)
+        subprocess.run(
+            ["git", "commit", "-m", "fix: update greeting"], cwd=sample, capture_output=True
+        )
 
     backend = FIXTURES_DIR / "backend_repo"
     if not (backend / ".git").exists():
         subprocess.run(["git", "init"], cwd=backend, check=True, capture_output=True)
-        subprocess.run(["git", "config", "user.email", "test@test.com"], cwd=backend, capture_output=True)
-        subprocess.run(["git", "config", "user.name", "Test User"], cwd=backend, capture_output=True)
-        (backend / "pyproject.toml").write_text('[project]\nname = "backend-api"\ndependencies = ["fastapi", "uvicorn"]')
+        subprocess.run(
+            ["git", "config", "user.email", "test@test.com"], cwd=backend, capture_output=True
+        )
+        subprocess.run(
+            ["git", "config", "user.name", "Test User"], cwd=backend, capture_output=True
+        )
+        (backend / "pyproject.toml").write_text(
+            '[project]\nname = "backend-api"\ndependencies = ["fastapi", "uvicorn"]'
+        )
         (backend / "main.py").write_text("from fastapi import FastAPI\napp = FastAPI()\n")
         subprocess.run(["git", "add", "."], cwd=backend, capture_output=True)
-        subprocess.run(["git", "commit", "-m", "feat: fastapi backend"], cwd=backend, capture_output=True)
+        subprocess.run(
+            ["git", "commit", "-m", "feat: fastapi backend"], cwd=backend, capture_output=True
+        )
 ```
 
 ### Verification
@@ -223,9 +239,9 @@ class ProfileConfig:
 @dataclass
 class ScanConfig:
     paths: list[str] = field(default_factory=lambda: ["~/projects"])
-    exclude: list[str] = field(default_factory=lambda: [
-        "**/.git", "**/node_modules", "**/dist", "**/.venv"
-    ])
+    exclude: list[str] = field(
+        default_factory=lambda: ["**/.git", "**/node_modules", "**/dist", "**/.venv"]
+    )
     min_commits: int = 1
     max_age_days: int = 730
 
@@ -460,23 +476,42 @@ PYTHON_FRAMEWORK_MAP = {
 }
 
 LANG_EXT_MAP = {
-    ".py": "Python", ".rs": "Rust", ".go": "Go",
-    ".ts": "TypeScript", ".tsx": "TypeScript",
-    ".js": "JavaScript", ".jsx": "JavaScript",
-    ".rb": "Ruby", ".java": "Java",
-    ".kt": "Kotlin", ".swift": "Swift",
-    ".c": "C", ".cpp": "C++",
-    ".cs": "C#", ".ex": "Elixir",
+    ".py": "Python",
+    ".rs": "Rust",
+    ".go": "Go",
+    ".ts": "TypeScript",
+    ".tsx": "TypeScript",
+    ".js": "JavaScript",
+    ".jsx": "JavaScript",
+    ".rb": "Ruby",
+    ".java": "Java",
+    ".kt": "Kotlin",
+    ".swift": "Swift",
+    ".c": "C",
+    ".cpp": "C++",
+    ".cs": "C#",
+    ".ex": "Elixir",
 }
 
 TEST_INDICATORS = {
-    "pytest", "jest", "vitest", "mocha", "jasmine", "rspec",
-    "go test", "cargo test", "minitest"
+    "pytest",
+    "jest",
+    "vitest",
+    "mocha",
+    "jasmine",
+    "rspec",
+    "go test",
+    "cargo test",
+    "minitest",
 }
 
 CI_FILES = {
-    ".github/workflows", ".gitlab-ci.yml", ".travis.yml",
-    "Jenkinsfile", "circle.ci", ".circleci",
+    ".github/workflows",
+    ".gitlab-ci.yml",
+    ".travis.yml",
+    "Jenkinsfile",
+    "circle.ci",
+    ".circleci",
 }
 
 
@@ -493,8 +528,9 @@ def detect_stack(repo_path: Path) -> list[str]:
     if pkg.exists():
         try:
             data = json.loads(pkg.read_text(errors="replace"))
-            all_deps = list(data.get("dependencies", {}).keys()) + \
-                       list(data.get("devDependencies", {}).keys())
+            all_deps = list(data.get("dependencies", {}).keys()) + list(
+                data.get("devDependencies", {}).keys()
+            )
             _add("JavaScript")
             if any("typescript" in d for d in all_deps):
                 _add("TypeScript")
@@ -536,8 +572,18 @@ def detect_languages(repo_path: Path) -> dict[str, float]:
     for f in repo_path.rglob("*"):
         if f.is_file() and ".git" not in f.parts:
             # Skip binary-ish and irrelevant files
-            if f.suffix.lower() in {".png", ".jpg", ".jpeg", ".gif", ".svg",
-                                      ".ico", ".woff", ".ttf", ".lock", ".sum"}:
+            if f.suffix.lower() in {
+                ".png",
+                ".jpg",
+                ".jpeg",
+                ".gif",
+                ".svg",
+                ".ico",
+                ".woff",
+                ".ttf",
+                ".lock",
+                ".sum",
+            }:
                 continue
             lang = LANG_EXT_MAP.get(f.suffix.lower())
             if lang:
@@ -646,8 +692,7 @@ def _repo_id(path: Path) -> str:
 def _run_git(args: list[str], cwd: Path) -> str:
     try:
         result = subprocess.run(
-            ["git", "-C", str(cwd)] + args,
-            capture_output=True, text=True, timeout=20
+            ["git", "-C", str(cwd)] + args, capture_output=True, text=True, timeout=20
         )
         return result.stdout.strip() if result.returncode == 0 else ""
     except (subprocess.TimeoutExpired, FileNotFoundError):
@@ -687,7 +732,8 @@ def _read_readme(repo_path: Path) -> tuple[str | None, str | None]:
                 paragraphs = [p.strip() for p in content.split("\n\n") if p.strip()]
                 # Skip title line and badge lines
                 text_paras = [
-                    p for p in paragraphs
+                    p
+                    for p in paragraphs
                     if not p.startswith("#") and not p.startswith("!") and len(p) > 20
                 ]
                 if text_paras:
@@ -697,7 +743,7 @@ def _read_readme(repo_path: Path) -> tuple[str | None, str | None]:
                     for punct in [". ", "! ", "? "]:
                         idx = short_desc.find(punct)
                         if 30 < idx < 200:
-                            short_desc = short_desc[:idx + 1]
+                            short_desc = short_desc[: idx + 1]
                             break
                     return short_desc, long_desc
             except OSError:
@@ -743,9 +789,7 @@ def scan_repo(path: Path, use_cache: bool = True) -> ProjectRecord | None:
         last_commit = _parse_dt(last_commit_str)
         total_commits = int(total_str) if total_str.isdigit() else 0
         contributors = [
-            line.split("\t", 1)[1].strip()
-            for line in contributors_raw.splitlines()
-            if "\t" in line
+            line.split("\t", 1)[1].strip() for line in contributors_raw.splitlines() if "\t" in line
         ]
 
         # Tech stack
@@ -759,8 +803,7 @@ def scan_repo(path: Path, use_cache: bool = True) -> ProjectRecord | None:
 
         # Directory size (rough)
         size_bytes = sum(
-            f.stat().st_size for f in path.rglob("*")
-            if f.is_file() and ".git" not in f.parts
+            f.stat().st_size for f in path.rglob("*") if f.is_file() and ".git" not in f.parts
         )
 
         record = ProjectRecord(
@@ -805,8 +848,9 @@ def _parse_dt(s: str) -> datetime | None:
         return None
 
 
-def scan_root(root: Path, min_commits: int = 1, max_depth: int = 5,
-              exclude: list[str] | None = None) -> list[ProjectRecord]:
+def scan_root(
+    root: Path, min_commits: int = 1, max_depth: int = 5, exclude: list[str] | None = None
+) -> list[ProjectRecord]:
     """Walk root directory and return all ProjectRecords found."""
     records: list[ProjectRecord] = []
     root = root.expanduser().resolve()
@@ -905,9 +949,10 @@ def extract_commit_highlights(repo_path: Path, n: int = 10) -> list[str]:
     """Return the last N non-merge commit messages."""
     try:
         result = subprocess.run(
-            ["git", "-C", str(repo_path), "log", "--no-merges",
-             f"--max-count={n}", "--format=%s"],
-            capture_output=True, text=True, timeout=10
+            ["git", "-C", str(repo_path), "log", "--no-merges", f"--max-count={n}", "--format=%s"],
+            capture_output=True,
+            text=True,
+            timeout=10,
         )
         if result.returncode == 0:
             return [line.strip() for line in result.stdout.splitlines() if line.strip()]
@@ -973,8 +1018,12 @@ def test_slugify_basic():
 
 def test_project_record_to_json_dict():
     p = ProjectRecord(
-        id="abc", path="/tmp", name="test", slug="test",
-        last_active=datetime(2024, 6, 1), total_commits=50,
+        id="abc",
+        path="/tmp",
+        name="test",
+        slug="test",
+        last_active=datetime(2024, 6, 1),
+        total_commits=50,
     )
     d = p.to_json_dict()
     assert d["id"] == "abc"
@@ -983,15 +1032,16 @@ def test_project_record_to_json_dict():
 
 
 def test_last_active_display_recent():
-    p = ProjectRecord(id="x", path="/t", name="t", slug="t",
-                      last_active=datetime.utcnow())
+    p = ProjectRecord(id="x", path="/t", name="t", slug="t", last_active=datetime.utcnow())
     assert p.last_active_display == "Today"
 
 
 def test_last_active_display_old():
     from datetime import timedelta
-    p = ProjectRecord(id="x", path="/t", name="t", slug="t",
-                      last_active=datetime.utcnow() - timedelta(days=400))
+
+    p = ProjectRecord(
+        id="x", path="/t", name="t", slug="t", last_active=datetime.utcnow() - timedelta(days=400)
+    )
     assert "year" in p.last_active_display
 ```
 
@@ -1624,6 +1674,7 @@ def write_profile_json(profile: ProfileConfig, site_data_dir: Path) -> Path:
 def build_astro_site(site_dir: Path) -> bool:
     """Run `npm run build` in the Astro site directory."""
     import subprocess
+
     result = subprocess.run(
         ["npm", "run", "build"],
         cwd=site_dir,
@@ -1688,6 +1739,7 @@ def setup():
     """Interactive setup: generate config.toml and prepare the site."""
     from rich.console import Console
     from rich.prompt import Prompt
+
     console = Console()
     console.print("[bold]Auto-Portfolio Setup[/bold]\n")
 
@@ -1698,7 +1750,7 @@ def setup():
         name = Prompt.ask("Your name", default="Developer")
         title = Prompt.ask("Your title", default="Software Engineer")
         bio = Prompt.ask("Short bio", default="I build things.")
-        
+
         config_content = f'''[profile]
 name = "{name}"
 title = "{title}"
@@ -1719,7 +1771,7 @@ target = "github-pages"
 '''
         dest.write_text(config_content)
         console.print(f"[green]Created config.toml[/green]")
-    
+
     console.print("\nNext steps:")
     console.print("  auto-portfolio generate   — scan repos and build site")
     console.print("  auto-portfolio preview    — preview site locally")
@@ -1772,7 +1824,9 @@ def generate(
             else:
                 console.print("[red]Astro build failed. Check site/package.json.[/red]")
         else:
-            console.print("[yellow]No site/package.json found. Run npm install in site/ directory.[/yellow]")
+            console.print(
+                "[yellow]No site/package.json found. Run npm install in site/ directory.[/yellow]"
+            )
     else:
         console.print("[dim]Skipping build (--no-build)[/dim]")
 
@@ -1788,6 +1842,7 @@ def preview(
     """Preview the generated site locally."""
     import subprocess
     from rich.console import Console
+
     console = Console()
     site_path = Path(site_dir)
     if not (site_path / "dist").exists():
@@ -1805,6 +1860,7 @@ def health(
     """Show portfolio status and stats."""
     import json
     from rich.console import Console
+
     console = Console()
 
     data_file = Path(site_dir) / "src" / "data" / "projects.json"
